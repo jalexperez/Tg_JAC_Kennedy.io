@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Informe de pruebas y módulos | JAC Kennedy</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17231d;
+      --muted: #627068;
+      --green: #245c40;
+      --green-dark: #143b2a;
+      --mint: #e8f1e9;
+      --paper: #fff;
+      --line: #dce5de;
+      --amber: #a66a13;
+      --red: #a44238;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #e8ece8;
+      color: var(--ink);
+      font: 14px/1.55 "Segoe UI", Arial, sans-serif;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 18px auto;
+      padding: 18mm 17mm 17mm;
+      background: var(--paper);
+      box-shadow: 0 5px 25px #14271a1a;
+      page-break-after: always;
+      break-after: page;
+      position: relative;
+    }
+
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: 32px; line-height: 1.12; letter-spacing: -.5px; }
+    h2 { margin-bottom: 10px; font-size: 22px; color: var(--green-dark); }
+    h3 { margin-bottom: 5px; font-size: 15px; }
+    p { margin-bottom: 10px; }
+    .eyebrow { color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; }
+    .muted, .small { color: var(--muted); }
+    .small { font-size: 11px; }
+
+    .cover {
+      display: flex;
+      min-height: 252mm;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #143b2a, #245c40 62%, #43815a);
+      color: #fff;
+      padding: 18mm;
+      position: relative;
+    }
+
+    .cover::after {
+      position: absolute;
+      right: -80px;
+      bottom: 60px;
+      width: 310px;
+      height: 310px;
+      border: 1px solid #ffffff30;
+      border-radius: 50%;
+      box-shadow: 0 0 0 35px #ffffff10, 0 0 0 72px #ffffff08;
+      content: "";
+    }
+
+    .cover .eyebrow { color: #c9e6d0; }
+    .cover h1 { max-width: 560px; margin: 16px 0; font-size: 42px; }
+    .cover p { max-width: 530px; color: #e5eee7; font-size: 16px; }
+    .cover-mark { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 1px; }
+    .cover-mark strong { display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid #ffffff8a; border-radius: 14px; font-size: 18px; }
+    .cover-footer { z-index: 1; border-top: 1px solid #ffffff45; padding-top: 12px; color: #e0ebe2; font-size: 12px; }
+    .cover-stats { display: grid; max-width: 500px; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 25px 0; }
+    .cover-stats div { padding: 12px; border: 1px solid #ffffff40; border-radius: 12px; background: #ffffff10; }
+    .cover-stats b { display: block; font-size: 24px; }
+    .cover-stats span { color: #e0ebe2; font-size: 11px; }
+
+    .callout { padding: 12px 14px; border-left: 4px solid var(--green); border-radius: 6px; background: #f0f5f0; }
+    .callout.warning { border-left-color: var(--amber); background: #fff8ec; }
+    .callout.danger { border-left-color: var(--red); background: #fff3f1; }
+    .section { margin-top: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    th, td { padding: 8px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: #edf4ee; color: var(--green-dark); font-size: 10px; text-transform: uppercase; letter-spacing: .5px; }
+    .status { color: #235d3b; font-weight: 800; }
+    .not-tested { color: #86560f; font-weight: 800; }
+    .role-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 12px 0; }
+    .role { padding: 8px 9px; border: 1px solid var(--line); border-radius: 8px; background: #fbfcfb; font-size: 11px; }
+    .role b { display: block; color: var(--green-dark); }
+
+    .module-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 14px; }
+    .module-card { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #fbfcfb; page-break-inside: avoid; break-inside: avoid; }
+    .module-art { display: block; width: 100%; height: auto; background: #f0f4f1; }
+    .module-copy { padding: 9px 11px 11px; }
+    .module-copy p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.4; }
+    .module-number { float: right; color: #98a69d; font-size: 10px; font-weight: 700; }
+
+    .mini-window { fill: #fff; stroke: #d6e0d8; stroke-width: 2; }
+    .mini-top { fill: #174630; }
+    .mini-sidebar { fill: #f0f5f0; }
+    .mini-green { fill: #dcecdf; }
+    .mini-line { fill: #dce5de; }
+    .mini-dark { fill: #245c40; }
+    .mini-amber { fill: #f4e3bf; }
+    .mini-red { fill: #f0d0cc; }
+    .mini-blue { fill: #dce8f1; }
+    .mini-text { fill: #415349; font-family: Arial, sans-serif; font-size: 11px; }
+    .mini-label { fill: #183c2b; font-family: Arial, sans-serif; font-size: 12px; font-weight: 700; }
+
+    .footer { position: absolute; right: 17mm; bottom: 9mm; left: 17mm; display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 6px; color: #76827a; font-size: 9px; }
+    .no-break { break-inside: avoid; page-break-inside: avoid; }
+
+    @media print {
+      @page { size: A4; margin: 0; }
+      body { background: #fff; }
+      .page { width: 210mm; min-height: 297mm; margin: 0; box-shadow: none; }
+    }
+
+    @media screen and (max-width: 850px) {
+      .page { width: auto; min-height: auto; margin: 10px; padding: 24px; }
+      .cover { min-height: 680px; padding: 28px; }
+      .module-grid { grid-template-columns: 1fr; }
+      .role-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer { position: static; margin-top: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="page">
+      <div class="cover">
+        <div>
+          <div class="cover-mark"><strong>JK</strong><span>JAC KENNEDY · MEDELLÍN</span></div>
+          <p class="eyebrow" style="margin-top: 54px">Informe técnico de verificación</p>
+          <h1>Pruebas y módulos del portal comunal</h1>
+          <p>Resumen de las validaciones locales ejecutadas y guía visual de las funciones implementadas para la Junta de Acción Comunal John F. Kennedy.</p>
+          <div class="cover-stats">
+            <div><b>49</b><span>aserciones de integración aprobadas</span></div>
+            <div><b>8</b><span>cuentas de prueba aisladas</span></div>
+            <div><b>5</b><span>PDF generados y verificados</span></div>
+          </div>
+        </div>
+        <div class="cover-footer">
+          <strong>Fecha del informe: 17 de noviembre de 2026</strong><br>
+          Validación local con PostgreSQL 18 temporal. Sin datos reales ni despliegue público.
+        </div>
+      </div>
+      <div class="footer"><span>JAC Kennedy · Informe de pruebas y módulos</span><span>1</span></div>
+    </section>
+
+    <section class="page">
+      <p class="eyebrow">01 · Alcance y resultados</p>
+      <h2>Resumen de las pruebas</h2>
+      <p>Se ejecutaron verificaciones sobre el código y una instancia temporal e independiente de PostgreSQL 18. El entorno de integración se eliminó al terminar; no se modificó la base de datos local ni una instancia productiva.</p>
+      <table>
+        <thead><tr><th>Validación</th><th>Resultado</th><th>Alcance</th></tr></thead>
+        <tbody>
+          <tr><td>Compilación de interfaz</td><td class="status">APROBADA</td><td><code>npm run build</code>; Vite generó el paquete de producción.</td></tr>
+          <tr><td>Sintaxis del API</td><td class="status">APROBADA</td><td><code>node --check api_jac.js</code>.</td></tr>
+          <tr><td>Formato del cambio</td><td class="status">APROBADO</td><td><code>git diff --check</code>; solo avisos de conversión de fin de línea Windows.</td></tr>
+          <tr><td>Esquema PostgreSQL</td><td class="status">APROBADO</td><td>El script inicial se aplicó dos veces en la misma base sin fallar.</td></tr>
+          <tr><td>Integración de API y roles</td><td class="status">49/49 APROBADAS</td><td>Registro, autenticación, permisos, afiliados, comités, tareas, evidencias, actas y reportes.</td></tr>
+          <tr><td>Generación de PDF</td><td class="status">5/5 APROBADOS</td><td>Informes directivo e institucional, informe de comité, acta y censo vacío; encabezado PDF y tamaño verificados.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section">
+        <h3>Cuentas y permisos ejercitados</h3>
+        <p class="small">Se usaron ocho cuentas sintéticas: siete con perfiles comunales y una cuenta sin privilegios para comprobar denegaciones. Se verificaron acceso al resumen, restricciones del directorio y reportes, revisión de solicitud de dignatario, permisos de comité y aislamiento frente a usuarios ajenos.</p>
+        <div class="role-grid">
+          <div class="role"><b>Administrador</b>Gestión general</div>
+          <div class="role"><b>Presidente</b>Dirección y reportes</div>
+          <div class="role"><b>Fiscal</b>Consulta directiva</div>
+          <div class="role"><b>Secretario</b>Directorio y actas</div>
+          <div class="role"><b>Coordinador</b>Comités y planes</div>
+          <div class="role"><b>Afiliado</b>Consulta según permisos</div>
+          <div class="role"><b>Dignatario</b>Acceso tras aprobación</div>
+          <div class="role"><b>Cuenta ajena</b>Acceso denegado al comité</div>
+        </div>
+      </div>
+
+      <div class="section callout">
+        <strong>Correcciones que surgieron de las pruebas</strong>
+        <p style="margin:5px 0 0">Se definió en el API el catálogo de tipos de comité que faltaba y se tipó explícitamente el parámetro SQL al actualizar el estado de una tarea. La suite se repitió después de ambos ajustes y pasó.</p>
+      </div>
+
+      <div class="section callout warning">
+        <strong>Alcance de la evidencia</strong>
+        <p style="margin:5px 0 0">Las pruebas fueron locales y controladas. No equivalen a una auditoría de seguridad, una aceptación de usuarios, una prueba de carga ni a la validación en producción. La verificación de PDFs comprobó la generación y estructura básica, no cada criterio formal APA ni todas las combinaciones de paginación.</p>
+      </div>
+      <div class="footer"><span>JAC Kennedy · Pruebas ejecutadas en entorno aislado</span><span>2</span></div>
+    </section>
+
+    <section class="page">
+      <p class="eyebrow">02 · Guía visual</p>
+      <h2>Módulos de participación y gestión</h2>
+      <p class="small">Ilustraciones vectoriales esquemáticas basadas en la estructura funcional del portal. No representan capturas de una sesión real ni contienen información personal.</p>
+      <div class="module-grid">
+        <article class="module-card">
+          <svg class="module-art" viewBox="0 0 520 230" role="img" aria-label="Ilustración del inicio público y carrusel de publicaciones">
+            <rect class="mini-window" x="14" y="12" width="492" height="206" rx="14"/><path class="mini-top" d="M28 12h464a14 14 0 0 1 14 14v23H14V26a14 14 0 0 1 14-14z"/>
+            <circle cx="34" cy="30" r="4" fill="#e5b3a5"/><circle cx="48" cy="30" r="4" fill="#ebd293"/><circle cx="62" cy="30" r="4" fill="#b9dcc2"/>
+            <text x="88" y="34" fill="#fff" font-size="10" font-family="Arial">JAC KENNEDY</text>
+            <text class="mini-label" x="34" y="82">Una comunidad que avanza unida</text><rect class="mini-line" x="34" y="94" width="176" height="8" rx="4"/><rect class="mini-line" x="34" y="108" width="148" height="8" rx="4"/>
+            <rect class="mini-dark" x="34" y="135" width="91" height="24" rx="12"/><text x="49" y="151" fill="#fff" font-size="9" font-family="Arial">Regístrate</text>
+            <rect class="mini-green" x="248" y="64" width="224" height="126" rx="12"/><circle cx="350" cy="112" r="32" fill="#bbd5bf"/><path d="M298 173q51-60 105 0" fill="#77a484"/>
+            <text class="mini-label" x="265" y="178">Carrusel del barrio</text><circle cx="440" cy="174" r="11" fill="#fff"/><text class="mini-text" x="436" y="178">›</text>
+          </svg>
+          <div class="module-copy"><span class="module-number">MÓDULO 01</span><h3>Inicio, noticias y eventos</h3><p>Portada comunal, publicaciones categorizadas y carrusel para imágenes, videos y documentos visibles públicamente.</p></div>
+        </article>
+        <article class="module-card">
+          <svg class="module-art" viewBox="0 0 520 230" role="img" aria-label="Ilustración del registro, inicio de sesión y cuenta">
+            <rect class="mini-window" x="14" y="12" width="492" height="206" rx="14"/><rect class="mini-green" x="14" y="12" width="184" height="206" rx="14"/>
+            <text class="mini-label" x="34" y="58">Tu barrio también</text><text class="mini-label" x="34" y="76">se construye contigo</text><rect class="mini-line" x="34" y="92" width="128" height="7" rx="4"/><rect class="mini-line" x="34" y="106" width="111" height="7" rx="4"/>
+            <text class="mini-label" x="224" y="46">Crear cuenta</text><text class="mini-text" x="224" y="68">Tipo de afiliación</text>
+            <rect class="mini-window" x="224" y="76" width="126" height="23" rx="5"/><rect class="mini-window" x="360" y="76" width="122" height="23" rx="5"/>
+            <text class="mini-text" x="224" y="119">Nombre</text><rect class="mini-line" x="224" y="125" width="258" height="19" rx="5"/>
+            <text class="mini-text" x="224" y="162">Correo y contraseña</text><rect class="mini-line" x="224" y="168" width="258" height="19" rx="5"/>
+            <rect class="mini-dark" x="392" y="190" width="90" height="19" rx="9"/><text x="410" y="203" fill="#fff" font-size="8" font-family="Arial">Continuar</text>
+          </svg>
+          <div class="module-copy"><span class="module-number">MÓDULO 02</span><h3>Registro y acceso de usuarios</h3><p>Alta como afiliado o solicitud de dignatario, inicio de sesión y flujos de recuperación de contraseña sujetos a SMTP.</p></div>
+        </article>
+        <article class="module-card">
+          <svg class="module-art" viewBox="0 0 520 230" role="img" aria-label="Ilustración del directorio y ficha de afiliados">
+            <rect class="mini-window" x="14" y="12" width="492" height="206" rx="14"/><rect class="mini-top" x="14" y="12" width="492" height="34" rx="14"/><text x="32" y="34" fill="#fff" font-size="10" font-family="Arial">Directorio de afiliados</text>
+            <rect class="mini-green" x="28" y="59" width="210" height="24" rx="7"/><text class="mini-text" x="40" y="75">Buscar por nombre o estado...</text><rect class="mini-dark" x="408" y="59" width="81" height="24" rx="7"/><text x="425" y="75" fill="#fff" font-size="9" font-family="Arial">Nuevo</text>
+            <rect class="mini-green" x="28" y="94" width="461" height="22" rx="4"/><text class="mini-label" x="40" y="109">Afiliado</text><text class="mini-label" x="239" y="109">Estado</text><text class="mini-label" x="330" y="109">Comités</text>
+            <g class="mini-text"><text x="40" y="136">Persona de ejemplo</text><text x="239" y="136">Activo</text><text x="330" y="136">Salud</text><text x="40" y="160">Registro comunitario</text><text x="239" y="160">Activo</text><text x="330" y="160">Obras</text><text x="40" y="184">Integrante de prueba</text><text x="239" y="184">Inactivo</text><text x="330" y="184">—</text></g>
+            <path d="M28 143h461M28 167h461M28 191h461" stroke="#e1e8e2"/>
+          </svg>
+          <div class="module-copy"><span class="module-number">MÓDULO 03</span><h3>Directorio de afiliados</h3><p>Consulta, búsqueda, filtros, ficha, edición y roles según permisos. La identificación se cifra y no se muestra en el censo descargable.</p></div>
+        </article>
+        <article class="module-card">
+          <svg class="module-art" viewBox="0 0 520 230" role="img" aria-label="Ilustración del trabajo de comités, planes y tareas">
+            <rect class="mini-window" x="14" y="12" width="492" height="206" rx="14"/><rect class="mini-sidebar" x="14" y="12" width="116" height="206" rx="14"/>
+            <text class="mini-label" x="29" y="40">GESTIÓN</text><g class="mini-text"><text x="29" y="70">Comités</text><text x="29" y="94">Planes</text><text x="29" y="118">Actividades</text><text x="29" y="142">Integrantes</text></g>
+            <text class="mini-label" x="153" y="41">Plan de trabajo · 2026</text><rect class="mini-green" x="151" y="54" width="338" height="42" rx="8"/><text class="mini-label" x="164" y="73">Comité de Salud</text><text class="mini-text" x="164" y="87">Objetivos · responsables · presupuesto</text>
+            <rect class="mini-window" x="151" y="105" width="338" height="34" rx="7"/><circle cx="167" cy="122" r="6" fill="#70a67b"/><text class="mini-text" x="181" y="126">Actividad: jornada comunitaria</text><text x="436" y="126" fill="#245c40" font-size="9" font-family="Arial">En curso</text>
+            <rect class="mini-window" x="151" y="147" width="338" height="34" rx="7"/><circle cx="167" cy="164" r="6" fill="#e7c77f"/><text class="mini-text" x="181" y="168">Actividad: consolidar asistencia</text><text x="436" y="168" fill="#8a650e" font-size="9" font-family="Arial">Pendiente</text>
+            <rect class="mini-dark" x="394" y="188" width="95" height="20" rx="9"/><text x="410" y="202" fill="#fff" font-size="8" font-family="Arial">Nueva actividad</text>
+          </svg>
+          <div class="module-copy"><span class="module-number">MÓDULO 04</span><h3>Comités, planes y actividades</h3><p>Organización de comités, integrantes, períodos de trabajo, responsables, fechas límite y reporte de avance de tareas.</p></div>
+        </article>
+      </div>
+      <div class="footer"><span>Ilustraciones esquemáticas · sin datos personales</span><span>3</span></div>
+    </section>
+
+    <section class="page">
+      <p class="eyebrow">03 · Guía visual</p>
+      <h2>Seguimiento, soportes e informes</h2>
+      <div class="module-grid">
+        <article class="module-card">
+          <svg class="module-art" viewBox="0 0 520 230" role="img" aria-label="Ilustración de registro de asamblea y quórum">
+            <rect class="mini-window" x="14" y="12" width="492" height="206" rx="14"/><rect class="mini-top" x="14" y="12" width="492" height="35" rx="14"/><text x="32" y="34" fill="#fff" font-size="10" font-family="Arial">Registro de asamblea</text>
+            <text class="mini-label" x="33" y="73">Datos de la reunión</text><text class="mini-text" x="33" y="95">Fecha</text><rect class="mini-line" x="33" y="102" width="146" height="24" rx="5"/>
+            <text class="mini-text" x="194" y="95">Tipo</text><rect class="mini-line" x="194" y="102" width="146" height="24" rx="5"/>
+            <text class="mini-text" x="355" y="95">Asistentes</text><rect class="mini-line" x="355" y="102" width="132" height="24" rx="5"/>
+            <rect class="mini-green" x="33" y="145" width="454" height="44" rx="8"/><circle cx="59" cy="167" r="11" fill="#83ac8b"/><path d="m54 167 4 4 7-9" fill="none" stroke="#fff" stroke-width="2"/><text class="mini-label" x="81" y="164">Cálculo de quórum</text><text class="mini-text" x="81" y="180">Asistencia comparada con el censo activo</text>
+          </svg>
+          <div class="module-copy"><span class="module-number">MÓDULO 05</span><h3>Asambleas y asistencia</h3><p>Registro de fecha, tipo y número de asistentes; el sistema calcula validez del quórum con el censo activo.</p></div>
+        </article>
+        <article class="module-card">
+          <svg class="module-art" viewBox="0 0 520 230" role="img" aria-label="Ilustración de carga y repositorio de evidencias">
+            <rect class="mini-window" x="14" y="12" width="492" height="206" rx="14"/><text class="mini-label" x="34" y="43">Evidencias del comité</text>
+            <rect class="mini-green" x="34" y="56" width="452" height="64" rx="10"/><path d="M76 99V76m0 0-9 9m9-9 9 9M62 105h28" fill="none" stroke="#39744c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <text class="mini-label" x="108" y="83">Adjuntar soporte</text><text class="mini-text" x="108" y="101">PDF, imágenes o documento · máximo 10 MB</text>
+            <rect class="mini-window" x="34" y="132" width="452" height="28" rx="6"/><rect class="mini-blue" x="44" y="138" width="18" height="17" rx="3"/><text class="mini-text" x="72" y="150">Acta de reunión · Comité de Salud</text><text x="424" y="150" fill="#245c40" font-size="9" font-family="Arial">Abrir</text>
+            <rect class="mini-window" x="34" y="167" width="452" height="28" rx="6"/><rect class="mini-amber" x="44" y="173" width="18" height="17" rx="3"/><text class="mini-text" x="72" y="185">Fotografía de actividad · Comité de Obras</text><text x="424" y="185" fill="#245c40" font-size="9" font-family="Arial">Abrir</text>
+          </svg>
+          <div class="module-copy"><span class="module-number">MÓDULO 06</span><h3>Repositorio de evidencias</h3><p>Carga y consulta de archivos relacionados con comité y tarea; acceso sujeto a pertenencia o perfil autorizado.</p></div>
+        </article>
+        <article class="module-card">
+          <svg class="module-art" viewBox="0 0 520 230" role="img" aria-label="Ilustración de acta de comité y acuerdos">
+            <rect class="mini-window" x="14" y="12" width="492" height="206" rx="14"/><rect class="mini-sidebar" x="14" y="12" width="99" height="206" rx="14"/>
+            <text class="mini-label" x="29" y="42">Actas</text><rect class="mini-green" x="27" y="54" width="72" height="22" rx="5"/><text class="mini-text" x="36" y="69">Comité</text><text class="mini-text" x="29" y="96">Reuniones</text>
+            <text class="mini-label" x="135" y="41">Acta de reunión</text><rect class="mini-line" x="135" y="53" width="344" height="20" rx="5"/>
+            <text class="mini-text" x="135" y="91">Asistentes · Orden del día · Desarrollo</text><rect class="mini-line" x="135" y="98" width="344" height="32" rx="5"/>
+            <text class="mini-text" x="135" y="148">Acuerdos y responsables</text><rect class="mini-line" x="135" y="155" width="344" height="24" rx="5"/>
+            <rect class="mini-dark" x="366" y="189" width="113" height="19" rx="9"/><text x="380" y="202" fill="#fff" font-size="8" font-family="Arial">Exportar acta PDF</text>
+          </svg>
+          <div class="module-copy"><span class="module-number">MÓDULO 07</span><h3>Actas de comité</h3><p>Registro de reunión, asistentes, agenda, desarrollo, compromisos y próxima fecha; exportación de acta a PDF.</p></div>
+        </article>
+        <article class="module-card">
+          <svg class="module-art" viewBox="0 0 520 230" role="img" aria-label="Ilustración del panel directivo y alertas normativas">
+            <rect class="mini-window" x="14" y="12" width="492" height="206" rx="14"/><rect class="mini-top" x="14" y="12" width="492" height="34" rx="14"/><text x="32" y="34" fill="#fff" font-size="10" font-family="Arial">Panel directivo · acceso restringido</text>
+            <rect class="mini-green" x="31" y="57" width="137" height="47" rx="8"/><text class="mini-text" x="44" y="76">Afiliados activos</text><text class="mini-label" x="44" y="95">124</text>
+            <rect class="mini-green" x="181" y="57" width="137" height="47" rx="8"/><text class="mini-text" x="194" y="76">Comités</text><text class="mini-label" x="194" y="95">4</text>
+            <rect class="mini-green" x="331" y="57" width="155" height="47" rx="8"/><text class="mini-text" x="344" y="76">Avance general</text><text class="mini-label" x="344" y="95">68%</text>
+            <rect class="mini-window" x="31" y="116" width="280" height="76" rx="8"/><path d="M50 174h32v-14h32v-12h32v-18h32v-9h32v-10h36" fill="none" stroke="#39744c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 178h236" stroke="#dce5de"/>
+            <rect class="mini-red" x="324" y="116" width="162" height="34" rx="7"/><circle cx="341" cy="133" r="6" fill="#b45042"/><text class="mini-text" x="354" y="137">Obligación vencida</text>
+            <rect class="mini-amber" x="324" y="158" width="162" height="34" rx="7"/><circle cx="341" cy="175" r="6" fill="#c18a2c"/><text class="mini-text" x="354" y="179">Próxima a vencer</text>
+          </svg>
+          <div class="module-copy"><span class="module-number">MÓDULO 08</span><h3>Dashboard y alertas</h3><p>Panel de avance y semáforo de compromisos; restringido a Presidencia, Fiscalía y Administración. Alertas preventivas, no certificación legal.</p></div>
+        </article>
+        <article class="module-card">
+          <svg class="module-art" viewBox="0 0 520 230" role="img" aria-label="Ilustración de reportes institucionales y exportación PDF">
+            <rect class="mini-window" x="14" y="12" width="492" height="206" rx="14"/><text class="mini-label" x="34" y="42">Reportes institucionales</text><text class="mini-text" x="34" y="61">Corte de información · 17 nov 2026</text>
+            <rect class="mini-green" x="34" y="74" width="212" height="102" rx="8"/><rect x="55" y="132" width="25" height="29" rx="3" fill="#8bb297"/><rect x="92" y="112" width="25" height="49" rx="3" fill="#619272"/><rect x="129" y="93" width="25" height="68" rx="3" fill="#39744c"/><rect x="166" y="118" width="25" height="43" rx="3" fill="#9bbda2"/>
+            <rect class="mini-window" x="260" y="74" width="226" height="47" rx="8"/><text class="mini-label" x="276" y="94">Censo · actividades</text><text class="mini-text" x="276" y="110">Actas · evidencias · compromisos</text>
+            <rect class="mini-window" x="260" y="129" width="226" height="47" rx="8"/><text class="mini-label" x="276" y="149">PDF institucional</text><text class="mini-text" x="276" y="165">Presentación de tipo APA</text>
+            <rect class="mini-dark" x="366" y="188" width="120" height="20" rx="9"/><text x="382" y="202" fill="#fff" font-size="8" font-family="Arial">Generar informe</text>
+          </svg>
+          <div class="module-copy"><span class="module-number">MÓDULO 09</span><h3>Reportes institucionales</h3><p>Consolidación de afiliados, asambleas, comités, tareas, evidencias y seguimiento normativo; exportación de informes PDF.</p></div>
+        </article>
+        <article class="module-card">
+          <svg class="module-art" viewBox="0 0 520 230" role="img" aria-label="Ilustración de administración de contenido">
+            <rect class="mini-window" x="14" y="12" width="492" height="206" rx="14"/><rect class="mini-sidebar" x="14" y="12" width="110" height="206" rx="14"/>
+            <text class="mini-label" x="29" y="42">Administrador</text><text class="mini-text" x="29" y="72">Publicidad</text><text class="mini-text" x="29" y="96">Eventos del barrio</text><text class="mini-text" x="29" y="120">Eventos JAC</text>
+            <text class="mini-label" x="146" y="42">Nueva publicación</text><rect class="mini-line" x="146" y="54" width="336" height="20" rx="5"/>
+            <rect class="mini-window" x="146" y="83" width="336" height="62" rx="7"/><path d="M289 103v22m0-22-8 8m8-8 8 8" fill="none" stroke="#39744c" stroke-width="2"/><text class="mini-text" x="320" y="111">Subir fotografía, video o documento</text><text class="mini-text" x="320" y="128">y definir categoría de publicación</text>
+            <rect class="mini-green" x="146" y="155" width="336" height="30" rx="6"/><text class="mini-text" x="160" y="174">Visibilidad pública</text><circle cx="460" cy="170" r="9" fill="#39744c"/>
+            <rect class="mini-dark" x="392" y="190" width="90" height="18" rx="9"/><text x="414" y="202" fill="#fff" font-size="8" font-family="Arial">Publicar</text>
+          </svg>
+          <div class="module-copy"><span class="module-number">MÓDULO 10</span><h3>Administración de contenido</h3><p>Publicación y control de visibilidad de piezas multimedia del carrusel, con acceso reservado al Administrador.</p></div>
+        </article>
+      </div>
+      <div class="footer"><span>Esquemas funcionales del portal · sin datos reales</span><span>4</span></div>
+    </section>
+
+    <section class="page">
+      <p class="eyebrow">04 · Pendientes y recomendaciones</p>
+      <h2>Qué falta para considerar el ciclo completo</h2>
+      <p>El portal y sus módulos principales compilan y las rutas verificadas responden en el entorno de prueba. A continuación se separa lo revisado de las validaciones aún pendientes para evitar interpretar pruebas parciales como puesta en producción.</p>
+      <table>
+        <thead><tr><th>Área</th><th>Estado</th><th>Próxima validación recomendada</th></tr></thead>
+        <tbody>
+          <tr><td>Recuperación de contraseña</td><td class="not-tested">CONFIGURACIÓN PENDIENTE</td><td>Configurar SMTP y probar envío, vencimiento y consumo del enlace en un entorno controlado.</td></tr>
+          <tr><td>Asambleas / cálculo de quórum</td><td class="not-tested">NO INCLUIDO EN LAS 49 ASERCIONES</td><td>Probar censo vacío, quórum exacto, insuficiente y asistentes superiores al censo.</td></tr>
+          <tr><td>Obligaciones y semáforo normativo</td><td class="not-tested">NO INCLUIDO EN LAS 49 ASERCIONES</td><td>Validar alta, actualización, alertas por fecha, roles directivos y condiciones de datos faltantes.</td></tr>
+          <tr><td>Publicación multimedia</td><td class="not-tested">LISTADO PÚBLICO PROBADO; CARGA NO</td><td>Probar carga de imagen, vídeo y documento, visibilidad, límites de tamaño y descarga.</td></tr>
+          <tr><td>PDF</td><td class="status">GENERACIÓN BÁSICA PROBADA</td><td>Revisión visual completa, saltos de página, acentos, tablas largas y cumplimiento APA 7 por responsable institucional.</td></tr>
+          <tr><td>Interfaz en navegador / dispositivos</td><td class="not-tested">BUILD PROBADO; E2E VISUAL PENDIENTE</td><td>Prueba de aceptación en escritorio y móvil con personas autorizadas y datos ficticios.</td></tr>
+          <tr><td>Producción y alojamiento público</td><td class="not-tested">NO DESPLEGADO</td><td>Configurar alojamiento de API y PostgreSQL, HTTPS, secretos, copias de seguridad, monitoreo y restauración.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section">
+        <h3>Consideraciones de seguridad y operación</h3>
+        <ul>
+          <li>La autorización se valida en el API; ocultar botones en la interfaz no sustituye los controles del servidor.</li>
+          <li>Las alertas normativas sirven como recordatorios administrativos. No certifican por sí solas el cumplimiento de la Ley 2166 de 2021.</li>
+          <li>El entorno de pruebas usó contraseñas y registros sintéticos; se borraron los contenedores, volúmenes y archivos temporales de esa instancia.</li>
+          <li>Para publicación real se deben generar secretos únicos, proteger los datos personales, configurar correo, almacenamiento persistente y respaldos.</li>
+        </ul>
+      </div>
+
+      <div class="section callout danger">
+        <strong>Conclusión</strong>
+        <p style="margin:5px 0 0">La compilación, el esquema repetible, cinco salidas PDF y 49 comprobaciones de integración aprobaron en el entorno local aislado. Se corrigieron dos defectos descubiertos durante estas pruebas. La evidencia no acredita conexión a la base personal del usuario, pruebas con datos reales ni disponibilidad en internet; esos pasos requieren configuración y validación separadas.</p>
+      </div>
+
+      <div class="section small">
+        <strong>Fuente:</strong> validaciones locales del código del portal JAC Kennedy, con PostgreSQL 18 temporal; fecha de ejecución informada: 17 de noviembre de 2026.
+      </div>
+      <div class="footer"><span>JAC Kennedy · Informe técnico de alcance local</span><span>5</span></div>
+    </section>
+  </main>
+</body>
+</html>

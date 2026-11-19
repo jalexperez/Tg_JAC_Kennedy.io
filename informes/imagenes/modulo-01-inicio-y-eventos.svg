@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="module-art" viewBox="0 0 520 230" role="img" aria-label="Ilustración del inicio público y carrusel de publicaciones"><style>.mini-window{fill:#fff;stroke:#d6e0d8;stroke-width:2}.mini-top{fill:#174630}.mini-sidebar{fill:#f0f5f0}.mini-green{fill:#dcecdf}.mini-line{fill:#dce5de}.mini-dark{fill:#245c40}.mini-amber{fill:#f4e3bf}.mini-red{fill:#f0d0cc}.mini-blue{fill:#dce8f1}.mini-text{fill:#415349;font-family:Arial,sans-serif;font-size:11px}.mini-label{fill:#183c2b;font-family:Arial,sans-serif;font-size:12px;font-weight:700}</style>
+            <rect class="mini-window" x="14" y="12" width="492" height="206" rx="14"/><path class="mini-top" d="M28 12h464a14 14 0 0 1 14 14v23H14V26a14 14 0 0 1 14-14z"/>
+            <circle cx="34" cy="30" r="4" fill="#e5b3a5"/><circle cx="48" cy="30" r="4" fill="#ebd293"/><circle cx="62" cy="30" r="4" fill="#b9dcc2"/>
+            <text x="88" y="34" fill="#fff" font-size="10" font-family="Arial">JAC KENNEDY</text>
+            <text class="mini-label" x="34" y="82">Una comunidad que avanza unida</text><rect class="mini-line" x="34" y="94" width="176" height="8" rx="4"/><rect class="mini-line" x="34" y="108" width="148" height="8" rx="4"/>
+            <rect class="mini-dark" x="34" y="135" width="91" height="24" rx="12"/><text x="49" y="151" fill="#fff" font-size="9" font-family="Arial">Regístrate</text>
+            <rect class="mini-green" x="248" y="64" width="224" height="126" rx="12"/><circle cx="350" cy="112" r="32" fill="#bbd5bf"/><path d="M298 173q51-60 105 0" fill="#77a484"/>
+            <text class="mini-label" x="265" y="178">Carrusel del barrio</text><circle cx="440" cy="174" r="11" fill="#fff"/><text class="mini-text" x="436" y="178">›</text>
+          </svg>

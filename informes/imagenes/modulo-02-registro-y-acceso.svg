@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="module-art" viewBox="0 0 520 230" role="img" aria-label="Ilustración del registro, inicio de sesión y cuenta"><style>.mini-window{fill:#fff;stroke:#d6e0d8;stroke-width:2}.mini-top{fill:#174630}.mini-sidebar{fill:#f0f5f0}.mini-green{fill:#dcecdf}.mini-line{fill:#dce5de}.mini-dark{fill:#245c40}.mini-amber{fill:#f4e3bf}.mini-red{fill:#f0d0cc}.mini-blue{fill:#dce8f1}.mini-text{fill:#415349;font-family:Arial,sans-serif;font-size:11px}.mini-label{fill:#183c2b;font-family:Arial,sans-serif;font-size:12px;font-weight:700}</style>
+            <rect class="mini-window" x="14" y="12" width="492" height="206" rx="14"/><rect class="mini-green" x="14" y="12" width="184" height="206" rx="14"/>
+            <text class="mini-label" x="34" y="58">Tu barrio también</text><text class="mini-label" x="34" y="76">se construye contigo</text><rect class="mini-line" x="34" y="92" width="128" height="7" rx="4"/><rect class="mini-line" x="34" y="106" width="111" height="7" rx="4"/>
+            <text class="mini-label" x="224" y="46">Crear cuenta</text><text class="mini-text" x="224" y="68">Tipo de afiliación</text>
+            <rect class="mini-window" x="224" y="76" width="126" height="23" rx="5"/><rect class="mini-window" x="360" y="76" width="122" height="23" rx="5"/>
+            <text class="mini-text" x="224" y="119">Nombre</text><rect class="mini-line" x="224" y="125" width="258" height="19" rx="5"/>
+            <text class="mini-text" x="224" y="162">Correo y contraseña</text><rect class="mini-line" x="224" y="168" width="258" height="19" rx="5"/>
+            <rect class="mini-dark" x="392" y="190" width="90" height="19" rx="9"/><text x="410" y="203" fill="#fff" font-size="8" font-family="Arial">Continuar</text>
+          </svg>
